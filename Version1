@@ -1,0 +1,1641 @@
+<!doctype html>
+<html lang="th" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระบบจองห้องเรียนตึกบริหารธุรกิจและศิลปศาสตร์</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body, * { font-family: 'Sarabun', 'Tahoma', 'Arial', sans-serif !important; }
+    .nav-font { font-family: 'Sarabun', 'Tahoma', 'Arial', sans-serif !important; }
+    .font-prompt { font-family: 'Sarabun', 'Tahoma', 'Arial', sans-serif !important; }
+    .font-sarabun { font-family: 'Sarabun', 'Tahoma', 'Arial', sans-serif !important; }
+    .primary-blue { background-color: #2c63fd; }
+    .primary-blue-text { color: #2c63fd; }
+    .primary-blue-border { border-color: #2c63fd; }
+    .time-slot { min-width: 60px; }
+    .available { background-color: #22c55e; color: white; }
+    .unavailable { background-color: #ef4444; color: white; }
+    .disabled-room { background-color: #9ca3af; color: white; }
+    .modal-overlay {
+      background-color: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+    }
+    .fade-in {
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .slide-in {
+      animation: slideIn 0.3s ease-out;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .tab-active {
+      background-color: #2c63fd;
+      color: white;
+    }
+    .data-table th {
+      background-color: #2c63fd;
+      color: white;
+    }
+    .pagination-btn {
+      min-width: 36px;
+      height: 36px;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full bg-gray-50 font-sarabun">
+  <div id="app" class="h-full flex flex-col">
+   <!-- Banner --> <img src="https://i.postimg.cc/L8hpxyYT/banner2.png" alt="Banner" class="w-full" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #2c63fd 0%, #1e40af 100%)'; this.style.height='120px'; this.alt='Banner';"> <!-- Navbar -->
+   <nav class="primary-blue text-white shadow-lg font-prompt">
+    <div class="max-w-7xl mx-auto px-4">
+     <div class="flex justify-between items-center h-16">
+      <div class="flex items-center space-x-3">
+       <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+        <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14h-2v-4H6v-2h4V7h2v4h4v2h-4v4z" />
+        </svg>
+       </div><span class="text-lg font-semibold hidden sm:block">ระบบจองห้องเรียนตึกบริหารธุรกิจและศิลปศาสตร์</span> <span class="text-lg font-semibold sm:hidden">ระบบจองห้องเรียน</span>
+      </div>
+      <div class="flex items-center space-x-4">
+       <button id="navHomeBtn" onclick="navigateTo('home')" class="hover:bg-blue-700 px-3 py-2 rounded transition">หน้าหลัก</button>
+       <div id="userNav" class="hidden items-center space-x-2">
+        <button onclick="navigateTo('myBookings')" class="hover:bg-blue-700 px-3 py-2 rounded transition">รายการจองของฉัน</button> <span id="userDisplayName" class="text-sm"></span> <button onclick="logout()" class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded transition">ออกจากระบบ</button>
+       </div>
+       <div id="adminNav" class="hidden items-center space-x-2">
+        <button onclick="navigateTo('dashboard')" class="hover:bg-blue-700 px-3 py-2 rounded transition">แดชบอร์ด</button> <button onclick="navigateTo('manageUsers')" class="hover:bg-blue-700 px-3 py-2 rounded transition">จัดการผู้ใช้</button> <button onclick="navigateTo('manageBookings')" class="hover:bg-blue-700 px-3 py-2 rounded transition">จัดการการจอง</button> <button onclick="navigateTo('manageRooms')" class="hover:bg-blue-700 px-3 py-2 rounded transition">จัดการห้อง</button> <button onclick="navigateTo('reports')" class="hover:bg-blue-700 px-3 py-2 rounded transition">รายงาน</button> <span id="adminDisplayName" class="text-sm"></span> <button onclick="logout()" class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded transition">ออกจากระบบ</button>
+       </div><button id="loginBtn" onclick="showLoginModal()" class="bg-white text-blue-600 hover:bg-gray-100 px-4 py-2 rounded font-medium transition">เข้าสู่ระบบ</button>
+      </div>
+     </div>
+    </div>
+   </nav><!-- Main Content -->
+   <main class="flex-1 overflow-auto">
+    <!-- Home Page -->
+    <div id="homePage" class="max-w-7xl mx-auto px-4 py-6">
+     <h1 class="text-2xl font-bold primary-blue-text mb-6 font-prompt">รายการห้องเรียน</h1><!-- Date Selector -->
+     <div class="bg-white rounded-lg shadow p-4 mb-6">
+      <label class="block text-sm font-medium text-gray-700 mb-2">เลือกวันที่ดูตารางห้อง:</label> <input type="date" id="viewDate" class="border rounded px-3 py-2 w-full sm:w-auto" onchange="updateRoomDisplay()">
+     </div><!-- Floor Tabs -->
+     <div class="flex flex-wrap gap-2 mb-6">
+      <button onclick="selectFloor(1)" class="floor-tab px-6 py-3 rounded-lg font-medium transition tab-active" data-floor="1">ชั้น 1</button> <button onclick="selectFloor(2)" class="floor-tab px-6 py-3 rounded-lg font-medium transition bg-gray-200 hover:bg-gray-300" data-floor="2">ชั้น 2</button> <button onclick="selectFloor(3)" class="floor-tab px-6 py-3 rounded-lg font-medium transition bg-gray-200 hover:bg-gray-300" data-floor="3">ชั้น 3</button> <button onclick="selectFloor(4)" class="floor-tab px-6 py-3 rounded-lg font-medium transition bg-gray-200 hover:bg-gray-300" data-floor="4">ชั้น 4</button>
+     </div><!-- Rooms Grid -->
+     <div id="roomsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+      <!-- Rooms will be rendered here -->
+     </div>
+    </div><!-- Room Detail Page -->
+    <div id="roomDetailPage" class="hidden max-w-7xl mx-auto px-4 py-6">
+     <button onclick="navigateTo('home')" class="mb-4 text-blue-600 hover:text-blue-800 flex items-center">
+      <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg> กลับไปหน้าหลัก </button>
+     <div id="roomDetailContent">
+      <!-- Room detail will be rendered here -->
+     </div>
+    </div><!-- My Bookings Page -->
+    <div id="myBookingsPage" class="hidden max-w-7xl mx-auto px-4 py-6">
+     <h1 class="text-2xl font-bold primary-blue-text mb-6 font-prompt">รายการจองของฉัน</h1>
+     <div id="myBookingsList" class="bg-white rounded-lg shadow overflow-hidden">
+      <!-- User bookings will be rendered here -->
+     </div>
+    </div><!-- Dashboard Page -->
+    <div id="dashboardPage" class="hidden max-w-7xl mx-auto px-4 py-6">
+     <h1 class="text-2xl font-bold primary-blue-text mb-6 font-prompt">แดชบอร์ด</h1>
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <div class="bg-white rounded-lg shadow p-6">
+       <div class="flex items-center">
+        <div class="w-12 h-12 primary-blue rounded-full flex items-center justify-center">
+         <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z" />
+         </svg>
+        </div>
+        <div class="ml-4">
+         <p class="text-sm text-gray-500">ห้องทั้งหมด</p>
+         <p id="totalRooms" class="text-2xl font-bold">0</p>
+        </div>
+       </div>
+      </div>
+      <div class="bg-white rounded-lg shadow p-6">
+       <div class="flex items-center">
+        <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center">
+         <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+         </svg>
+        </div>
+        <div class="ml-4">
+         <p class="text-sm text-gray-500">ห้องที่จองได้</p>
+         <p id="availableRooms" class="text-2xl font-bold">0</p>
+        </div>
+       </div>
+      </div>
+      <div class="bg-white rounded-lg shadow p-6">
+       <div class="flex items-center">
+        <div class="w-12 h-12 bg-yellow-500 rounded-full flex items-center justify-center">
+         <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2z" />
+         </svg>
+        </div>
+        <div class="ml-4">
+         <p class="text-sm text-gray-500">การจองทั้งหมด</p>
+         <p id="totalBookings" class="text-2xl font-bold">0</p>
+        </div>
+       </div>
+      </div>
+      <div class="bg-white rounded-lg shadow p-6">
+       <div class="flex items-center">
+        <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center">
+         <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+         </svg>
+        </div>
+        <div class="ml-4">
+         <p class="text-sm text-gray-500">ผู้ใช้งานทั้งหมด</p>
+         <p id="totalUsers" class="text-2xl font-bold">0</p>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="bg-white rounded-lg shadow p-6">
+      <h2 class="text-lg font-semibold mb-4">การจองล่าสุด</h2>
+      <div id="recentBookings" class="overflow-x-auto">
+       <!-- Recent bookings table -->
+      </div>
+     </div>
+    </div><!-- Manage Users Page -->
+    <div id="manageUsersPage" class="hidden max-w-7xl mx-auto px-4 py-6">
+     <div class="flex justify-between items-center mb-6">
+      <h1 class="text-2xl font-bold primary-blue-text font-prompt">จัดการผู้ใช้งาน</h1><button onclick="showAddUserModal()" class="primary-blue text-white px-4 py-2 rounded hover:bg-blue-700 transition"> + เพิ่มผู้ใช้งาน </button>
+     </div>
+     <div class="bg-white rounded-lg shadow overflow-hidden">
+      <div class="p-4 border-b">
+       <input type="text" id="userSearchInput" placeholder="ค้นหาผู้ใช้งาน..." class="border rounded px-3 py-2 w-full sm:w-64" oninput="filterUsers()">
+      </div>
+      <div id="usersTable" class="overflow-x-auto">
+       <!-- Users table -->
+      </div>
+      <div id="usersPagination" class="p-4 border-t flex justify-center">
+       <!-- Pagination -->
+      </div>
+     </div>
+    </div><!-- Manage Bookings Page -->
+    <div id="manageBookingsPage" class="hidden max-w-7xl mx-auto px-4 py-6">
+     <div class="flex justify-between items-center mb-6">
+      <h1 class="text-2xl font-bold primary-blue-text font-prompt">จัดการการจอง</h1><button onclick="showAddBookingModal()" class="primary-blue text-white px-4 py-2 rounded hover:bg-blue-700 transition"> + เพิ่ม  ารจอง </button>
+     </div>
+     <div class="bg-white rounded-lg shadow overflow-hidden">
+      <div class="p-4 border-b">
+       <input type="text" id="bookingSearchInput" placeholder="ค้นหาการจอง..." class="border rounded px-3 py-2 w-full sm:w-64" oninput="filterBookings()">
+      </div>
+      <div id="bookingsTable" class="overflow-x-auto">
+       <!-- Bookings table -->
+      </div>
+      <div id="bookingsPagination" class="p-4 border-t flex justify-center">
+       <!-- Pagination -->
+      </div>
+     </div>
+    </div><!-- Manage Rooms Page -->
+    <div id="manageRoomsPage" class="hidden max-w-7xl mx-auto px-4 py-6">
+     <div class="flex justify-between items-center mb-6">
+      <h1 class="text-2xl font-bold primary-blue-text font-prompt">จัดการห  องเรียน</h1><button onclick="showAddRoomModal()" class="primary-blue text-white px-4 py-2 rounded hover:bg-blue-700 transition"> + เพิ่มห้องเรียน </button>
+     </div>
+     <div class="bg-white rounded-lg shadow overflow-hidden">
+      <div class="p-4 border-b">
+       <input type="text" id="roomSearchInput" placeholder="ค้นหาห้องเรียน..." class="border rounded px-3 py-2 w-full sm:w-64" oninput="filterRooms()">
+      </div>
+      <div id="roomsTable" class="overflow-x-auto">
+       <!-- Rooms table -->
+      </div>
+      <div id="roomsPagination" class="p-4 border-t flex justify-center">
+       <!-- Pagination -->
+      </div>
+     </div>
+    </div><!-- Reports Page -->
+    <div id="reportsPage" class="hidden max-w-7xl mx-auto px-4 py-6">
+     <h1 class="text-2xl font-bold primary-blue-text mb-6 font-prompt">รายงานการจอง</h1>
+     <div class="bg-white rounded-lg shadow p-6 mb-6">
+      <div class="flex flex-wrap gap-4 items-end">
+       <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">ประเภทรายงาน:</label> <select id="reportType" class="border rounded px-3 py-2" onchange="updateReport()"> <option value="daily">รายวัน</option> <option value="monthly">รายเดือน</option> <option value="yearly">รายปี</option> </select>
+       </div>
+       <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">วันที่:</label> <input type="date" id="reportDate" class="border rounded px-3 py-2" onchange="updateReport()">
+       </div>
+      </div>
+     </div>
+     <div class="bg-white rounded-lg shadow p-6">
+      <h2 class="text-lg font-semibold mb-4">กราฟสถิติการจอง</h2>
+      <div id="reportChart" class="h-64 flex items-end justify-around gap-2 border-b border-l relative">
+       <!-- Chart bars will be rendered here -->
+      </div>
+      <div id="chartLabels" class="flex justify-around mt-2 text-sm text-gray-600">
+       <!-- Chart labels -->
+      </div>
+     </div>
+    </div>
+   </main><!-- Footer -->
+   <footer class="primary-blue text-white py-4 text-center font-prompt">
+    <p>ระบบจองห้องเรียนตึกบริหารธุรกิจและศิลปศาสตร์</p>
+    <p>มหาวิทยาลัยเทคโนโลยีราชมงคลล้านนา น่าน</p>
+   </footer>
+  </div><!-- Login Modal -->
+  <div id="loginModal" class="hidden fixed inset-0 z-50 flex items-center justify-center modal-overlay">
+   <div class="bg-white rounded-lg shadow-xl w-full max-w-md mx-4 slide-in">
+    <div class="primary-blue text-white px-6 py-4 rounded-t-lg flex justify-between items-center">
+     <h2 class="text-xl font-semibold font-prompt">เข้าสู่ระบบ</h2><button onclick="closeLoginModal()" class="text-white hover:text-gray-200">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg></button>
+    </div>
+    <form onsubmit="handleLogin(event)" class="p-6">
+     <div class="mb-4">
+      <label class="block text-sm font-medium text-gray-700 mb-1">ชื่อผู้ใช้</label> <input type="text" id="loginUsername" required class="border rounded w-full px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+     </div>
+     <div class="mb-6">
+      <label class="block text-sm font-medium text-gray-700 mb-1">รหัสผ่าน</label> <input type="password" id="loginPassword" required class="border rounded w-full px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+     </div>
+     <div id="loginError" class="hidden text-red-500 text-sm mb-4"></div><button type="submit" id="loginSubmitBtn" class="w-full primary-blue text-white py-2 rounded hover:bg-blue-700 transition font-medium"> เข้าสู่ระบบ </button>
+    </form>
+   </div>
+  </div><!-- Booking Modal -->
+  <div id="bookingModal" class="hidden fixed inset-0 z-50 flex items-center justify-center modal-overlay">
+   <div class="bg-white rounded-lg shadow-xl w-full max-w-lg mx-4 slide-in max-h-[90%] overflow-y-auto">
+    <div class="primary-blue text-white px-6 py-4 rounded-t-lg flex justify-between items-center sticky top-0">
+     <h2 class="text-xl font-semibold font-prompt">จองห้องเรียน</h2><button onclick="closeBookingModal()" class="text-white hover:text-gray-200">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg></button>
+    </div>
+    <form onsubmit="handleBooking(event)" class="p-6">
+     <div class="mb-4">
+      <label class="block text-sm font-medium text-gray-700 mb-1">ห้องที่จอง</label> <input type="text" id="bookingRoomDisplay" readonly class="border rounded w-full px-3 py-2 bg-gray-100"> <input type="hidden" id="bookingRoomId">
+     </div>
+     <div class="mb-4">
+      <label class="block text-sm font-medium text-gray-700 mb-2">เลือกวันในสัปดาห์</label>
+      <div class="grid grid-cols-4 gap-2">
+       <label class="flex items-center"><input type="checkbox" name="bookingDays" value="จันทร์" class="mr-2"> จันทร์</label> <label class="flex items-center"><input type="checkbox" name="bookingDays" value="อังคาร" class="mr-2"> อังคาร</label> <label class="flex items-center"><input type="checkbox" name="bookingDays" value="พุธ" class="mr-2"> พุธ</label> <label class="flex items-center"><input type="checkbox" name="bookingDays" value="พฤหัสบดี" class="mr-2"> พฤหัสบดี</label> <label class="flex items-center"><input type="checkbox" name="bookingDays" value="ศุกร์" class="mr-2"> ศุกร์</label> <label class="flex items-center"><input type="checkbox" name="bookingDays" value="เสาร์" class="mr-2"> เสาร์</label> <label class="flex items-center"><input type="checkbox" name="bookingDays" value="อาทิตย์" class="mr-2"> อาทิตย์</label>
+      </div>
+     </div>
+     <div class="grid grid-cols-2 gap-4 mb-4">
+      <div>
+       <label class="block text-sm font-medium text-gray-700 mb-1">วันที่เริ่มต้นเทอม</label> <input type="date" id="bookingTermStart" required class="border rounded w-full px-3 py-2">
+      </div>
+      <div>
+       <label class="block text-sm font-medium text-gray-700 mb-1">วันที่สิ้นสุดเทอม</label> <input type="date" id="bookingTermEnd" required class="border rounded w-full px-3 py-2">
+      </div>
+     </div>
+     <div class="grid grid-cols-2 gap-4 mb-4">
+      <div>
+       <label class="block text-sm font-medium text-gray-700 mb-1">เวลาเริ่มต้น</label> <select id="bookingStartTime" required class="border rounded w-full px-3 py-2"> <!-- Time options will be populated --> </select>
+      </div>
+      <div>
+       <label class="block text-sm font-medium text-gray-700 mb-1">เวลาสิ้นสุด</label> <select id="bookingEndTime" required class="border rounded w-full px-3 py-2"> <!-- Time options will be populated --> </select>
+      </div>
+     </div>
+     <div class="mb-6">
+      <label class="block text-sm font-medium text-gray-700 mb-1">รายละเอียดเพิ่มเติม</label> <textarea id="bookingDetails" rows="3" class="border rounded w-full px-3 py-2" placeholder="ระบุรายละเอียดการใช้งาน..."></textarea>
+     </div><button type="submit" id="bookingSubmitBtn" class="w-full primary-blue text-white py-2 rounded hover:bg-blue-700 transition font-medium"> ยืนยันการจอง </button>
+    </form>
+   </div>
+  </div><!-- Add/Edit User Modal -->
+  <div id="userModal" class="hidden fixed inset-0 z-50 flex items-center justify-center modal-overlay">
+   <div class="bg-white rounded-lg shadow-xl w-full max-w-md mx-4 slide-in">
+    <div class="primary-blue text-white px-6 py-4 rounded-t-lg flex justify-between items-center">
+     <h2 id="userModalTitle" class="text-xl font-semibold font-prompt">เพิ่มผู้ใช้งาน</h2><button onclick="closeUserModal()" class="text-white hover:text-gray-200">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg></button>
+    </div>
+    <form onsubmit="handleUserSubmit(event)" class="p-6">
+     <input type="hidden" id="editUserId">
+     <div class="mb-4">
+      <label class="block text-sm font-medium text-gray-700 mb-1">ชื่อผู้ใช้</label> <input type="text" id="userUsername" required class="border rounded w-full px-3 py-2">
+     </div>
+     <div class="mb-4">
+      <label class="block text-sm font-medium text-gray-700 mb-1">รหัสผ่าน</label> <input type="password" id="userPassword" class="border rounded w-full px-3 py-2">
+      <p class="text-xs text-gray-500 mt-1">*ปล่อยว่างหากไม่ต้องการเปลี่ยนรหัสผ   าน</p>
+     </div>
+     <div class="mb-4">
+      <label class="block text-sm font-medium text-gray-700 mb-1">ชื่อ-นามสกุล</label> <input type="text" id="userFullName" required class="border rounded w-full px-3 py-2">
+     </div>
+     <div class="mb-4">
+      <label class="block text-sm font-medium text-gray-700 mb-1">อีเม   </label> <input type="email" id="userEmail" class="border rounded w-full px-3 py-2">
+     </div>
+     <div class="mb-4">
+      <label class="block text-sm font-medium text-gray-700 mb-1">เบอร์โทร</label> <input type="tel" id="userPhone" class="border rounded w-full px-3 py-2">
+     </div>
+     <div class="mb-6">
+      <label class="block text-sm font-medium text-gray-700 mb-1">บทบาท</label> <select id="userRole" required class="border rounded w-full px-3 py-2"> <option value="user">ผู้ใช้งาน</option> <option value="admin">ผู้ดูแลระ  บ</option> </select>
+     </div><button type="submit" id="userSubmitBtn" class="w-full primary-blue text-white py-2 rounded hover:bg-blue-700 transition font-medium"> บันทึก </button>
+    </form>
+   </div>
+  </div><!-- Add/Edit Room Modal -->
+  <div id="roomModal" class="hidden fixed inset-0 z-50 flex items-center justify-center modal-overlay">
+   <div class="bg-white rounded-lg shadow-xl w-full max-w-md mx-4 slide-in">
+    <div class="primary-blue text-white px-6 py-4 rounded-t-lg flex justify-between items-center">
+     <h2 id="roomModalTitle" class="text-xl font-semibold font-prompt">เพิ่มห้องเรียน</h2><button onclick="closeRoomModal()" class="text-white hover:text-gray-200">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg></button>
+    </div>
+    <form onsubmit="handleRoomSubmit(event)" class="p-6">
+     <input type="hidden" id="editRoomBackendId">
+     <div class="mb-4">
+      <label class="block text-sm font-medium text-gray-700 mb-1">เ  ขห้อง</label> <input type="text" id="roomId" required class="border rounded w-full px-3 py-2" placeholder="เช่น BA101">
+     </div>
+     <div class="mb-4">
+      <label class="block text-sm font-medium text-gray-700 mb-1">ชื่อห้อง</label> <input type="text" id="roomName" required class="border rounded w-full px-3 py-2">
+     </div>
+     <div class="mb-4">
+      <label class="block text-sm font-medium text-gray-700 mb-1">ชั้น</label> <select id="roomFloor" required class="border rounded w-full px-3 py-2"> <option value="1">ชั้น 1</option> <option value="2">ชั้น 2</option> <option value="3">ชั้น 3</option> <option value="4">ชั้น 4</option> </select>
+     </div>
+     <div class="mb-6">
+      <label class="block text-sm font-medium text-gray-700 mb-1">สถานะ</label> <select id="roomStatus" required class="border rounded w-full px-3 py-2"> <option value="จองได้">จ  งได้</option> <option value="ใช้ง      ไม่ได้">ใ  ้งาน   ม่ได้</option> </select>
+     </div><button type="submit" id="roomSubmitBtn" class="w-full primary-blue text-white py-2 rounded hover:bg-blue-700 transition font-medium"> บันทึก </button>
+    </form>
+   </div>
+  </div><!-- Admin Add Booking Modal -->
+  <div id="adminBookingModal" class="hidden fixed inset-0 z-50 flex items-center justify-center modal-overlay">
+   <div class="bg-white rounded-lg shadow-xl w-full max-w-lg mx-4 slide-in max-h-[90%] overflow-y-auto">
+    <div class="primary-blue text-white px-6 py-4 rounded-t-lg flex justify-between items-center sticky top-0">
+     <h2 id="adminBookingModalTitle" class="text-xl font-semibold font-prompt">เพิ่มกา   จอง</h2><button onclick="closeAdminBookingModal()" class="text-white hover:text-gray-200">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg></button>
+    </div>
+    <form onsubmit="handleAdminBookingSubmit(event)" class="p-6">
+     <input type="hidden" id="editBookingBackendId">
+     <div class="mb-4">
+      <label class="block text-sm font-medium text-gray-700 mb-1">เลือกห้อง</label> <select id="adminBookingRoom" required class="border rounded w-full px-3 py-2"> <!-- Room options will be populated --> </select>
+     </div>
+     <div class="mb-4">
+      <label class="block text-sm font-medium text-gray-700 mb-1">เลือกผู้ใช้</label> <select id="adminBookingUser" required class="border rounded w-full px-3 py-2"> <!-- User options will be populated --> </select>
+     </div>
+     <div class="mb-4">
+      <label class="block text-sm font-medium text-gray-700 mb-2">เลือกวันในสัปดาห์</label>
+      <div class="grid grid-cols-4 gap-2">
+       <label class="flex items-center"><input type="checkbox" name="adminBookingDays" value="จันทร์" class="mr-2"> จันทร์</label> <label class="flex items-center"><input type="checkbox" name="adminBookingDays" value="อังคาร" class="mr-2"> อังคา  </label> <label class="flex items-center"><input type="checkbox" name="adminBookingDays" value="พุธ" class="mr-2"> พุธ</label> <label class="flex items-center"><input type="checkbox" name="adminBookingDays" value="พฤหัสบดี" class="mr-2"> พฤหัสบดี</label> <label class="flex items-center"><input type="checkbox" name="adminBookingDays" value="ศุกร์" class="mr-2"> ศุกร์</label> <label class="flex items-center"><input type="checkbox" name="adminBookingDays" value="เสาร์" class="mr-2"> เสา   ์</label> <label class="flex items-center"><input type="checkbox" name="adminBookingDays" value="อาทิตย์" class="mr-2"> อาทิตย์</label>
+      </div>
+     </div>
+     <div class="grid grid-cols-2 gap-4 mb-4">
+      <div>
+       <label class="block text-sm font-medium text-gray-700 mb-1">วันที่เริ่มต้นเทอม</label> <input type="date" id="adminBookingTermStart" required class="border rounded w-full px-3 py-2">
+      </div>
+      <div>
+       <label class="block text-sm font-medium text-gray-700 mb-1">วันที่สิ้นสุดเทอม</label> <input type="date" id="adminBookingTermEnd" required class="border rounded w-full px-3 py-2">
+      </div>
+     </div>
+     <div class="grid grid-cols-2 gap-4 mb-4">
+      <div>
+       <label class="block text-sm font-medium text-gray-700 mb-1">เวลาเริ่มต้น</label> <select id="adminBookingStartTime" required class="border rounded w-full px-3 py-2"> <!-- Time options --> </select>
+      </div>
+      <div>
+       <label class="block text-sm font-medium text-gray-700 mb-1">เวล  สิ้นสุด</label> <select id="adminBookingEndTime" required class="border rounded w-full px-3 py-2"> <!-- Time options --> </select>
+      </div>
+     </div>
+     <div class="mb-6">
+      <label class="block text-sm font-medium text-gray-700 mb-1">รายละเอียดเพิ่มเติม</label> <textarea id="adminBookingDetails" rows="3" class="border rounded w-full px-3 py-2"></textarea>
+     </div><button type="submit" id="adminBookingSubmitBtn" class="w-full primary-blue text-white py-2 rounded hover:bg-blue-700 transition font-medium"> บันทึก </button>
+    </form>
+   </div>
+  </div><!-- Confirm Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center modal-overlay">
+   <div class="bg-white rounded-lg shadow-xl w-full max-w-sm mx-4 slide-in">
+    <div class="p-6 text-center">
+     <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+      <svg class="w-8 h-8 text-yellow-500" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+      </svg>
+     </div>
+     <p id="confirmMessage" class="text-lg mb-6">คุณแน่ใจหรือไม่?</p>
+     <div class="flex justify-center gap-4">
+      <button onclick="closeConfirmModal()" class="px-6 py-2 border rounded hover:bg-gray-100 transition">ยกเลิก</button> <button id="confirmOkBtn" class="px-6 py-2 bg-red-500 text-white rounded hover:bg-red-600 transition">ตกลง</button>
+     </div>
+    </div>
+   </div>
+  </div><!-- Success Modal -->
+  <div id="successModal" class="hidden fixed inset-0 z-50 flex items-center justify-center modal-overlay">
+   <div class="bg-white rounded-lg shadow-xl w-full max-w-sm mx-4 slide-in">
+    <div class="p-6 text-center">
+     <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+      <svg class="w-8 h-8 text-green-500" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+      </svg>
+     </div>
+     <p id="successMessage" class="text-lg mb-6">ดำ  นินการสำเร็จ</p><button onclick="closeSuccessModal()" class="px-6 py-2 primary-blue text-white rounded hover:bg-blue-700 transition">ตกลง</button>
+    </div>
+   </div>
+  </div>
+  <script>
+    // Default room data
+    const defaultRooms = [
+      { room_id: 'BA101', room_name: 'ศูนย์ข้อมูลรัฐวิสาหกิจ', floor: 1, status: 'ใ   ้งานไม่ได้' },
+      { room_id: 'BA102', room_name: 'ห้องลีลาวดี', floor: 1, status: 'จองได้' },
+      { room_id: 'BA103', room_name: 'ห้องประช  ม', floor: 1, status: 'จองได้' },
+      { room_id: 'BA104', room_name: 'ห้องพักครูสาขาการจัดการ', floor: 1, status: 'ใช้ง  นไม่ได้' },
+      { room_id: 'BA105', room_name: 'ห้องพักครู   าขาระบบสา  สนเทศ', floor: 1, status: 'ใช้งานไม  ได้' },
+      { room_id: 'BA106', room_name: 'ร้าน MK Shop', floor: 1, status: 'ใช้ง   นไม่ได้' },
+      { room_id: 'BA107', room_name: 'ห้องพักครูการตลาด', floor: 1, status: 'ใช้งานไม่ได้' },
+      { room_id: 'BA108', room_name: 'ห้องเรียน', floor: 1, status: 'จองได้' },
+      { room_id: 'BA109', room_name: 'ห้องเรียน', floor: 1, status: 'จองได้' },
+      { room_id: 'BA110', room_name: 'ห้องเรียน', floor: 1, status: 'จองได้' },
+      { room_id: 'BA201', room_name: 'ห้องเรียน', floor: 2, status: 'จองได้' },
+      { room_id: 'BA202', room_name: 'ห้องเรียน', floor: 2, status: 'ใช้งานไม่ไ   ้' },
+      { room_id: 'BA203', room_name: 'สำ   ัก  านคณะบริหารธ     กิจและศิลปะศาสตร์', floor: 2, status: 'ใช้งานไม่   ด้' },
+      { room_id: 'BA204', room_name: 'ห้องเรียน', floor: 2, status: 'จองได้' },
+      { room_id: 'BA205', room_name: 'ห้องเรียน', floor: 2, status: 'จองได้' },
+      { room_id: 'BA206', room_name: 'ห้องป  ิบัติงานสำ  ักงาน', floor: 2, status: 'จองได้' },
+      { room_id: 'BA207', room_name: 'ห้องเรียน', floor: 2, status: 'จองได้' },
+      { room_id: 'BA208', room_name: 'ห้องเรียน', floor: 2, status: 'จองได้' },
+      { room_id: 'BA209', room_name: 'ห้อง  รียน', floor: 2, status: 'จองได้' },
+      { room_id: 'BA210', room_name: 'ห้องเรียน', floor: 2, status: 'จองได้' },
+      { room_id: 'BA301', room_name: 'ห้องเรียน', floor: 3, status: 'จองได้' },
+      { room_id: 'BA302', room_name: 'ห้องเรียน', floor: 3, status: 'จองได้' },
+      { room_id: 'BA303', room_name: 'ห้องเก็บของ', floor: 3, status: 'ใช้งานไม่ได้' },
+      { room_id: 'BA304', room_name: 'ห้องเก็บของ', floor: 3, status: 'ใช้งานไม่ไ  ้' },
+      { room_id: 'BA305', room_name: 'ห้องคอมพิวเตอร์', floor: 3, status: 'จองได้' },
+      { room_id: 'BA306', room_name: 'ห้องเรียน', floor: 3, status: 'จองได้' },
+      { room_id: 'BA307', room_name: 'ห้องเรียน', floor: 3, status: 'จองได้' },
+      { room_id: 'BA308', room_name: 'ห้องเรียน', floor: 3, status: '     งได้' },
+      { room_id: 'BA309', room_name: 'ห้องเรียน', floor: 3, status: 'จ   งได้' },
+      { room_id: 'BA310', room_name: 'ห้องเร  ยน', floor: 3, status: 'จองได้' },
+      { room_id: 'BA401', room_name: '   ้องเรียน', floor: 4, status: 'จองได้' },
+      { room_id: 'BA402', room_name: 'ห้องเก็บของ', floor: 4, status: 'ใช้งานไม่ได้' },
+      { room_id: 'BA403', room_name: 'ห้องเก็บของ', floor: 4, status: 'ใช้งานไม่ได้' },
+      { room_id: 'BA404', room_name: 'ห้องคอมพิวเตอร์', floor: 4, status: 'จองได้' },
+      { room_id: 'BA405', room_name: 'ห้องคอมพิว   ตอร์', floor: 4, status: 'จองได้' },
+      { room_id: 'BA406', room_name: 'ห้องเรีย   ', floor: 4, status: 'ใช้งานไม่ได  ' },
+      { room_id: 'BA407', room_name: 'ห้องเรียน', floor: 4, status: 'ใช้งานไม    ได้' },
+      { room_id: 'BA408', room_name: 'ห้องเรียน', floor: 4, status: 'จองได้' },
+      { room_id: 'BA409', room_name: 'ห้อ  เก็บของ', floor: 4, status: 'จองได้' },
+      { room_id: 'BA410', room_name: 'ห้องคอมพิวเตอร์', floor: 4, status: 'จองได้' }
+    ];
+
+    // State
+    let allData = [];
+    let currentUser = null;
+    let currentFloor = 1;
+    let selectedRoom = null;
+    let confirmCallback = null;
+
+    // Pagination state
+    let usersPage = 1;
+    let bookingsPage = 1;
+    let roomsPage = 1;
+    const itemsPerPage = 10;
+
+    // Time slots
+    const timeSlots = [];
+    for (let h = 8; h < 17; h++) {
+      timeSlots.push(`${h.toString().padStart(2, '0')}:00`);
+      timeSlots.push(`${h.toString().padStart(2, '0')}:30`);
+    }
+    timeSlots.push('17:00');
+
+    // Default users
+    const defaultUsers = [
+      { 
+        type: 'user', 
+        username: 'admin', 
+        password: 'admin123', 
+        full_name: 'ผ  ้ดูแลระบบ', 
+        email: 'admin@ba.edu', 
+        phone: '', 
+        role: 'admin' 
+      },
+      { 
+        type: 'user', 
+        username: 'test', 
+        password: '123', 
+        full_name: 'ผู้ใช้  ดสอบ', 
+        email: 'test@ba.edu', 
+        phone: '', 
+        role: 'user' 
+      }
+    ];
+
+    // Helper functions
+    function getRooms() {
+      const dbRooms = allData.filter(d => d.type === 'room');
+      if (dbRooms.length > 0) return dbRooms;
+      return defaultRooms.map(r => ({ ...r, type: 'room' }));
+    }
+
+    function getUsers() {
+      const dbUsers = allData.filter(d => d.type === 'user');
+      if (dbUsers.length > 0) return dbUsers;
+      return defaultUsers;
+    }
+
+    function getBookings() {
+      return allData.filter(d => d.type === 'booking');
+    }
+
+    function getRoomByFloor(floor) {
+      return getRooms().filter(r => r.floor === floor);
+    }
+
+    function getBookingsForRoom(roomId) {
+      return getBookings().filter(b => b.room_id === roomId);
+    }
+
+    function getBookingsForUser(userId) {
+      return getBookings().filter(b => b.user_id === userId);
+    }
+
+    // Initialize date input
+    function initDateInput() {
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('viewDate').value = today;
+      document.getElementById('reportDate').value = today;
+    }
+
+    // Navigation
+    function navigateTo(page) {
+      const pages = ['homePage', 'roomDetailPage', 'myBookingsPage', 'dashboardPage', 'manageUsersPage', 'manageBookingsPage', 'manageRoomsPage', 'reportsPage'];
+      pages.forEach(p => document.getElementById(p).classList.add('hidden'));
+      
+      document.getElementById(page + 'Page').classList.remove('hidden');
+      
+      if (page === 'home') renderRooms();
+      if (page === 'myBookings') renderMyBookings();
+      if (page === 'dashboard') renderDashboard();
+      if (page === 'manageUsers') renderUsersTable();
+      if (page === 'manageBookings') renderBookingsTable();
+      if (page === 'manageRooms') renderRoomsTable();
+      if (page === 'reports') updateReport();
+    }
+
+    // Floor selection
+    function selectFloor(floor) {
+      currentFloor = floor;
+      document.querySelectorAll('.floor-tab').forEach(tab => {
+        tab.classList.remove('tab-active');
+        tab.classList.add('bg-gray-200', 'hover:bg-gray-300');
+      });
+      const activeTab = document.querySelector(`.floor-tab[data-floor="${floor}"]`);
+      activeTab.classList.add('tab-active');
+      activeTab.classList.remove('bg-gray-200', 'hover:bg-gray-300');
+      renderRooms();
+    }
+
+    // Render rooms grid
+    function renderRooms() {
+      const rooms = getRoomByFloor(currentFloor);
+      const grid = document.getElementById('roomsGrid');
+      const viewDate = document.getElementById('viewDate').value;
+      
+      grid.innerHTML = rooms.map(room => {
+        const bookings = getBookingsForRoom(room.room_id);
+        const todayBookings = bookings.filter(b => isBookingOnDate(b, viewDate));
+        const bookedSlots = todayBookings.length;
+        const isDisabled = room.status === '   ช้งานไม่ได้';
+        
+        return `
+          <div class="bg-white rounded-lg shadow hover:shadow-lg transition cursor-pointer ${isDisabled ? 'opacity-60' : ''}" 
+               onclick="${isDisabled ? '' : `showRoomDetail('${room.room_id}')`}">
+            <div class="p-4">
+              <div class="flex justify-between items-start mb-2">
+                <h3 class="font-semibold text-lg primary-blue-text">${room.room_id}</h3>
+                <span class="px-2 py-1 text-xs rounded ${isDisabled ? 'bg-gray-400 text-white' : 'bg-green-100 text-green-800'}">
+                  ${room.status}
+                </span>
+              </div>
+              <p class="text-gray-600 mb-3">${room.room_name}</p>
+              <div class="flex justify-between text-sm">
+                <span class="text-gray-500">การจองวันนี้:</span>
+                <span class="font-medium ${bookedSlots > 0 ? 'text-orange-500' : 'text-green-500'}">
+                  ${bookedSlots} รายการ
+                </span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function isBookingOnDate(booking, dateStr) {
+      const date = new Date(dateStr);
+      const dayNames = ['อาทิตย์', 'จันทร์', '  ังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
+      const dayName = dayNames[date.getDay()];
+      
+      const termStart = new Date(booking.term_start);
+      const termEnd = new Date(booking.term_end);
+      
+      if (date < termStart || date > termEnd) return false;
+      if (!booking.days) return false;
+      
+      return booking.days.includes(dayName);
+    }
+
+    function updateRoomDisplay() {
+      if (selectedRoom) {
+        showRoomDetail(selectedRoom.room_id);
+      } else {
+        renderRooms();
+      }
+    }
+
+    // Show room detail
+    function showRoomDetail(roomId) {
+      const rooms = getRooms();
+      const room = rooms.find(r => r.room_id === roomId);
+      if (!room) return;
+      
+      selectedRoom = room;
+      const viewDate = document.getElementById('viewDate').value;
+      const bookings = getBookingsForRoom(roomId);
+      const todayBookings = bookings.filter(b => isBookingOnDate(b, viewDate));
+      
+      // Build time slot availability
+      const slotStatus = {};
+      timeSlots.forEach(slot => slotStatus[slot] = { available: true, booking: null });
+      
+      todayBookings.forEach(booking => {
+        const startIdx = timeSlots.indexOf(booking.start_time);
+        const endIdx = timeSlots.indexOf(booking.end_time);
+        for (let i = startIdx; i < endIdx; i++) {
+          slotStatus[timeSlots[i]] = { available: false, booking };
+        }
+      });
+
+      const content = document.getElementById('roomDetailContent');
+      content.innerHTML = `
+        <div class="bg-white rounded-lg shadow p-6 mb-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h1 class="text-2xl font-bold primary-blue-text font-prompt">${room.room_id} - ${room.room_name}</h1>
+              <p class="text-gray-500">ชั้น ${room.floor}</p>
+            </div>
+            <span class="px-3 py-1 rounded ${room.status === 'จองได้' ? 'bg-green-100 text-green-800' : 'bg-gray-400 text-white'}">
+              ${room.status}
+            </span>
+          </div>
+          
+          <div class="mb-4">
+            <label class="block text-sm font-medium text-gray-700 mb-2">   ันที่ดูตาราง:</label>
+            <input type="date" value="${viewDate}" class="border rounded px-3 py-2" onchange="document.getElementById('viewDate').value = this.value; showRoomDetail('${roomId}')">
+          </div>
+          
+          <h2 class="font-semibold mb-3">ตารางกา  จอง (08:00 - 17:00 น.)</h2>
+          <div class="overflow-x-auto">
+            <div class="flex gap-1 min-w-max">
+              ${timeSlots.slice(0, -1).map(slot => {
+                const status = slotStatus[slot];
+                return `
+                  <div class="time-slot text-center p-2 rounded text-sm ${status.available ? 'available' : 'unavailable'}">
+                    ${slot}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+          
+          <div class="flex gap-4 mt-4 text-sm">
+            <div class="flex items-center"><div class="w-4 h-4 bg-green-500 rounded mr-2"></div> ว่าง</div>
+            <div class="flex items-center"><div class="w-4 h-4 bg-red-500 rounded mr-2"></div> ไม่ว่าง</div>
+          </div>
+          
+          ${room.status === 'จองได้' ? `
+            <button onclick="openBookingModal('${roomId}', '${room.room_name}')" class="mt-6 primary-blue text-white px-6 py-2 rounded hover:bg-blue-700 transition font-medium">
+              จองห  องนี้
+            </button>
+          ` : ''}
+        </div>
+        
+        <div class="bg-white rounded-lg shadow p-6">
+          <h2 class="font-semibold mb-4">รายการ  องในวันที่เลือก</h2>
+          ${todayBookings.length > 0 ? `
+            <div class="space-y-3">
+              ${todayBookings.map(b => {
+                const user = getUsers().find(u => u.__backendId === b.user_id);
+                return `
+                  <div class="border rounded p-3">
+                    <div class="flex justify-between">
+                      <span class="font-medium">${b.start_time} - ${b.end_time}</span>
+                      <span class="text-gray-500">${user ? user.full_name : 'ไม่ระบุ'}</span>
+                    </div>
+                    ${b.details ? `<p class="text-sm text-gray-500 mt-1">${b.details}</p>` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : '<p class="text-gray-500">ไม่  ี   า  จองในวันนี้</p>'}
+        </div>
+      `;
+      
+      document.getElementById('homePage').classList.add('hidden');
+      document.getElementById('roomDetailPage').classList.remove('hidden');
+    }
+
+    // Booking modal
+    function openBookingModal(roomId, roomName) {
+      if (!currentUser) {
+        showLoginModal();
+        return;
+      }
+      
+      document.getElementById('bookingRoomId').value = roomId;
+      document.getElementById('bookingRoomDisplay').value = `${roomId} - ${roomName}`;
+      
+      // Populate time options
+      const startSelect = document.getElementById('bookingStartTime');
+      const endSelect = document.getElementById('bookingEndTime');
+      
+      startSelect.innerHTML = timeSlots.slice(0, -1).map(t => `<option value="${t}">${t}</option>`).join('');
+      endSelect.innerHTML = timeSlots.slice(1).map(t => `<option value="${t}">${t}</option>`).join('');
+      
+      // Reset form
+      document.querySelectorAll('input[name="bookingDays"]').forEach(cb => cb.checked = false);
+      document.getElementById('bookingTermStart').value = '';
+      document.getElementById('bookingTermEnd').value = '';
+      document.getElementById('bookingDetails').value = '';
+      
+      document.getElementById('bookingModal').classList.remove('hidden');
+    }
+
+    function closeBookingModal() {
+      document.getElementById('bookingModal').classList.add('hidden');
+    }
+
+    async function handleBooking(e) {
+      e.preventDefault();
+      
+      const roomId = document.getElementById('bookingRoomId').value;
+      const days = Array.from(document.querySelectorAll('input[name="bookingDays"]:checked')).map(cb => cb.value);
+      const termStart = document.getElementById('bookingTermStart').value;
+      const termEnd = document.getElementById('bookingTermEnd').value;
+      const startTime = document.getElementById('bookingStartTime').value;
+      const endTime = document.getElementById('bookingEndTime').value;
+      const details = document.getElementById('bookingDetails').value;
+      
+      if (days.length === 0) {
+        showError('กรุณาเลือกวันในสัปดาห์อย่างน้อย 1 วัน');
+        return;
+      }
+      
+      const btn = document.getElementById('bookingSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'กำล  งจอง...';
+      
+      const bookingData = {
+        type: 'booking',
+        room_id: roomId,
+        user_id: currentUser.__backendId,
+        days: days.join(','),
+        term_start: termStart,
+        term_end: termEnd,
+        start_time: startTime,
+        end_time: endTime,
+        details: details,
+        created_at: new Date().toISOString()
+      };
+      
+      const result = await window.dataSdk.create(bookingData);
+      
+      btn.disabled = false;
+      btn.textContent = 'ยืนยันการจอง';
+      
+      if (result.isOk) {
+        closeBookingModal();
+        showSuccess('จองห้องเรียนสำเร็จแล้ว');
+        navigateTo('myBookings');
+      } else {
+        showError('เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง');
+      }
+    }
+
+    // My Bookings
+    function renderMyBookings() {
+      if (!currentUser) return;
+      
+      const bookings = getBookingsForUser(currentUser.__backendId);
+      const container = document.getElementById('myBookingsList');
+      
+      if (bookings.length === 0) {
+        container.innerHTML = '<div class="p-6 text-center text-gray-500">คุณยังไม่มีรายการจอง</div>';
+        return;
+      }
+      
+      container.innerHTML = `
+        <table class="w-full data-table">
+          <thead>
+            <tr>
+              <th class="px-4 py-3 text-left">ห้อง</th>
+              <th class="px-4 py-3 text-left">วัน</th>
+              <th class="px-4 py-3 text-left">ช่วงเ  อม</th>
+              <th class="px-4 py-3 text-left">เวลา</th>
+              <th class="px-4 py-3 text-left">รายละเอียด</th>
+              <th class="px-4 py-3 text-center">จัดการ</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${bookings.map(b => {
+              const room = getRooms().find(r => r.room_id === b.room_id);
+              return `
+                <tr class="border-b hover:bg-gray-50">
+                  <td class="px-4 py-3">${b.room_id} - ${room ? room.room_name : ''}</td>
+                  <td class="px-4 py-3">${b.days}</td>
+                  <td class="px-4 py-3">${b.term_start} ถึง ${b.term_end}</td>
+                  <td class="px-4 py-3">${b.start_time} - ${b.end_time}</td>
+                  <td class="px-4 py-3">${b.details || '-'}</td>
+                  <td class="px-4 py-3 text-center">
+                    <button onclick="editMyBooking('${b.__backendId}')" class="text-blue-600 hover:text-blue-800 mr-2">แก้  ข</button>
+                    <button onclick="cancelBooking('${b.__backendId}')" class="text-red-600 hover:text-red-800">ยกเลิก</button>
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function editMyBooking(backendId) {
+      const booking = allData.find(d => d.__backendId === backendId);
+      if (!booking) return;
+      
+      document.getElementById('editBookingBackendId').value = backendId;
+      document.getElementById('adminBookingModalTitle').textContent = 'แก้ไขการจอง';
+      
+      populateAdminBookingSelects();
+      
+      document.getElementById('adminBookingRoom').value = booking.room_id;
+      document.getElementById('adminBookingUser').value = booking.user_id;
+      
+      document.querySelectorAll('input[name="adminBookingDays"]').forEach(cb => {
+        cb.checked = booking.days && booking.days.includes(cb.value);
+      });
+      
+      document.getElementById('adminBookingTermStart').value = booking.term_start;
+      document.getElementById('adminBookingTermEnd').value = booking.term_end;
+      document.getElementById('adminBookingStartTime').value = booking.start_time;
+      document.getElementById('adminBookingEndTime').value = booking.end_time;
+      document.getElementById('adminBookingDetails').value = booking.details || '';
+      
+      document.getElementById('adminBookingModal').classList.remove('hidden');
+    }
+
+    function cancelBooking(backendId) {
+      showConfirm('คุณแน่ใจหรือไม่ว่าต้องการยกเลิกกา     จองห้องเรียนนี้', async () => {
+        const booking = allData.find(d => d.__backendId === backendId);
+        if (!booking) return;
+        
+        const result = await window.dataSdk.delete(booking);
+        if (result.isOk) {
+          showSuccess('ยกเ   ิกการจองเรียบร้อยแล้ว');
+        }
+      });
+    }
+
+    // Login
+    function showLoginModal() {
+      document.getElementById('loginModal').classList.remove('hidden');
+      document.getElementById('loginError').classList.add('hidden');
+      document.getElementById('loginUsername').value = '';
+      document.getElementById('loginPassword').value = '';
+    }
+
+    function closeLoginModal() {
+      document.getElementById('loginModal').classList.add('hidden');
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      
+      const username = document.getElementById('loginUsername').value;
+      const password = document.getElementById('loginPassword').value;
+      
+      const users = getUsers();
+      const user = users.find(u => u.username === username && u.password === password);
+      
+      if (user) {
+        currentUser = user;
+        closeLoginModal();
+        showSuccess('เ  ้าสู่ระบบสำเร็จ');
+        updateNavbar();
+        navigateTo('home');
+      } else {
+        document.getElementById('loginError').textContent = 'ชื่อ  ู้ใช้หรือรหัสผ่านไม่ถ  กต้อง';
+        document.getElementById('loginError').classList.remove('hidden');
+      }
+    }
+
+    function logout() {
+      currentUser = null;
+      updateNavbar();
+      navigateTo('home');
+    }
+
+    function updateNavbar() {
+      const loginBtn = document.getElementById('loginBtn');
+      const userNav = document.getElementById('userNav');
+      const adminNav = document.getElementById('adminNav');
+      
+      if (currentUser) {
+        loginBtn.classList.add('hidden');
+        if (currentUser.role === 'admin') {
+          userNav.classList.add('hidden');
+          adminNav.classList.remove('hidden');
+          adminNav.classList.add('flex');
+          document.getElementById('adminDisplayName').textContent = currentUser.full_name;
+        } else {
+          adminNav.classList.add('hidden');
+          userNav.classList.remove('hidden');
+          userNav.classList.add('flex');
+          document.getElementById('userDisplayName').textContent = currentUser.full_name;
+        }
+      } else {
+        loginBtn.classList.remove('hidden');
+        userNav.classList.add('hidden');
+        adminNav.classList.add('hidden');
+      }
+    }
+
+    // Dashboard
+    function renderDashboard() {
+      const rooms = getRooms();
+      const bookings = getBookings();
+      const users = getUsers();
+      
+      document.getElementById('totalRooms').textContent = rooms.length;
+      document.getElementById('availableRooms').textContent = rooms.filter(r => r.status === 'จองได้').length;
+      document.getElementById('totalBookings').textContent = bookings.length;
+      document.getElementById('totalUsers').textContent = users.length;
+      
+      // Recent bookings
+      const recentBookings = bookings.slice(-5).reverse();
+      document.getElementById('recentBookings').innerHTML = `
+        <table class="w-full data-table">
+          <thead>
+            <tr>
+              <th class="px-4 py-3 text-left">ห้อง</th>
+              <th class="px-4 py-3 text-left">ผู้จอง</th>
+              <th class="px-4 py-3 text-left">ว   น</th>
+              <th class="px-4 py-3 text-left">    วลา</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${recentBookings.map(b => {
+              const user = users.find(u => u.__backendId === b.user_id);
+              return `
+                <tr class="border-b">
+                  <td class="px-4 py-3">${b.room_id}</td>
+                  <td class="px-4 py-3">${user ? user.full_name : '-'}</td>
+                  <td class="px-4 py-3">${b.days}</td>
+                  <td class="px-4 py-3">${b.start_time} - ${b.end_time}</td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    // Users management
+    function renderUsersTable() {
+      const users = getUsers();
+      const searchTerm = document.getElementById('userSearchInput').value.toLowerCase();
+      const filtered = users.filter(u => 
+        u.username.toLowerCase().includes(searchTerm) || 
+        u.full_name.toLowerCase().includes(searchTerm)
+      );
+      
+      const totalPages = Math.ceil(filtered.length / itemsPerPage);
+      const start = (usersPage - 1) * itemsPerPage;
+      const paged = filtered.slice(start, start + itemsPerPage);
+      
+      document.getElementById('usersTable').innerHTML = `
+        <table class="w-full data-table">
+          <thead>
+            <tr>
+              <th class="px-4 py-3 text-left">ชื่อผู้ใช้</th>
+              <th class="px-4 py-3 text-left">ชื่อ-นามสกุล</th>
+              <th class="px-4 py-3 text-left">อีเมล</th>
+              <th class="px-4 py-3 text-left">เบอร์โทร</th>
+              <th class="px-4 py-3 text-left">   ทบ  ท</th>
+              <th class="px-4 py-3 text-center">จัดการ</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${paged.map(u => `
+              <tr class="border-b hover:bg-gray-50">
+                <td class="px-4 py-3">${u.username}</td>
+                <td class="px-4 py-3">${u.full_name}</td>
+                <td class="px-4 py-3">${u.email || '-'}</td>
+                <td class="px-4 py-3">${u.phone || '-'}</td>
+                <td class="px-4 py-3">${u.role === 'admin' ? 'ผู้ดูแลระบบ' : 'ผู้ใช้งาน'}</td>
+                <td class="px-4 py-3 text-center">
+                  <button onclick="editUser('${u.__backendId}')" class="text-blue-600 hover:text-blue-800 mr-2">แก้ไข</button>
+                  <button onclick="deleteUser('${u.__backendId}')" class="text-red-600 hover:text-red-800">ล  </button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+      
+      renderPagination('usersPagination', totalPages, usersPage, (page) => { usersPage = page; renderUsersTable(); });
+    }
+
+    function filterUsers() {
+      usersPage = 1;
+      renderUsersTable();
+    }
+
+    function showAddUserModal() {
+      document.getElementById('userModalTitle').textContent = 'เพิ่มผู้ใช้   าน';
+      document.getElementById('editUserId').value = '';
+      document.getElementById('userUsername').value = '';
+      document.getElementById('userPassword').value = '';
+      document.getElementById('userFullName').value = '';
+      document.getElementById('userEmail').value = '';
+      document.getElementById('userPhone').value = '';
+      document.getElementById('userRole').value = 'user';
+      document.getElementById('userModal').classList.remove('hidden');
+    }
+
+    function editUser(backendId) {
+      const user = allData.find(d => d.__backendId === backendId);
+      if (!user) return;
+      
+      document.getElementById('userModalTitle').textContent = 'แก้ไขผู้ใช้งาน';
+      document.getElementById('editUserId').value = backendId;
+      document.getElementById('userUsername').value = user.username;
+      document.getElementById('userPassword').value = '';
+      document.getElementById('userFullName').value = user.full_name;
+      document.getElementById('userEmail').value = user.email || '';
+      document.getElementById('userPhone').value = user.phone || '';
+      document.getElementById('userRole').value = user.role;
+      document.getElementById('userModal').classList.remove('hidden');
+    }
+
+    function closeUserModal() {
+      document.getElementById('userModal').classList.add('hidden');
+    }
+
+    async function handleUserSubmit(e) {
+      e.preventDefault();
+      
+      const backendId = document.getElementById('editUserId').value;
+      const userData = {
+        type: 'user',
+        username: document.getElementById('userUsername').value,
+        full_name: document.getElementById('userFullName').value,
+        email: document.getElementById('userEmail').value,
+        phone: document.getElementById('userPhone').value,
+        role: document.getElementById('userRole').value
+      };
+      
+      const password = document.getElementById('userPassword').value;
+      if (password) {
+        userData.password = password;
+      }
+      
+      const btn = document.getElementById('userSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'ก   ลังบันทึก...';
+      
+      let result;
+      if (backendId) {
+        const existing = allData.find(d => d.__backendId === backendId);
+        if (!password) userData.password = existing.password;
+        result = await window.dataSdk.update({ ...existing, ...userData });
+      } else {
+        if (!password) {
+          btn.disabled = false;
+          btn.textContent = 'บันทึก';
+          showError('กรุณาระบุ  หั  ผ่าน');
+          return;
+        }
+        userData.password = password;
+        result = await window.dataSdk.create(userData);
+      }
+      
+      btn.disabled = false;
+      btn.textContent = 'บันทึก';
+      
+      if (result.isOk) {
+        closeUserModal();
+        showSuccess(backendId ? 'แก้ไขข้อม  ล  ู้ใช้งาน  ำเร็จ' : 'เพิ่มผู้ใช้งานสำเร็จ');
+      }
+    }
+
+    function deleteUser(backendId) {
+      showConfirm('คุณแน่ใจหรือไม่ว่าต้องการลบผู้ใช้งานนี้', async () => {
+        const user = allData.find(d => d.__backendId === backendId);
+        if (!user) return;
+        
+        const result = await window.dataSdk.delete(user);
+        if (result.isOk) {
+          showSuccess('ลบผู้ใช้งานเรียบร้อยแล้ว');
+        }
+      });
+    }
+
+    // Bookings management
+    function renderBookingsTable() {
+      const bookings = getBookings();
+      const users = getUsers();
+      const searchTerm = document.getElementById('bookingSearchInput').value.toLowerCase();
+      
+      const filtered = bookings.filter(b => {
+        const user = users.find(u => u.__backendId === b.user_id);
+        return b.room_id.toLowerCase().includes(searchTerm) || 
+               (user && user.full_name.toLowerCase().includes(searchTerm));
+      });
+      
+      const totalPages = Math.ceil(filtered.length / itemsPerPage);
+      const start = (bookingsPage - 1) * itemsPerPage;
+      const paged = filtered.slice(start, start + itemsPerPage);
+      
+      document.getElementById('bookingsTable').innerHTML = `
+        <table class="w-full data-table">
+          <thead>
+            <tr>
+              <th class="px-4 py-3 text-left">ห้อง</th>
+              <th class="px-4 py-3 text-left">ผู้จอง</th>
+              <th class="px-4 py-3 text-left">วัน</th>
+              <th class="px-4 py-3 text-left">ช่วงเทอม</th>
+              <th class="px-4 py-3 text-left">เวลา</th>
+              <th class="px-4 py-3 text-center">จัดการ</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${paged.map(b => {
+              const user = users.find(u => u.__backendId === b.user_id);
+              return `
+                <tr class="border-b hover:bg-gray-50">
+                  <td class="px-4 py-3">${b.room_id}</td>
+                  <td class="px-4 py-3">${user ? user.full_name : '-'}</td>
+                  <td class="px-4 py-3">${b.days}</td>
+                  <td class="px-4 py-3">${b.term_start} - ${b.term_end}</td>
+                  <td class="px-4 py-3">${b.start_time} - ${b.end_time}</td>
+                  <td class="px-4 py-3 text-center">
+                    <button onclick="editBookingAdmin('${b.__backendId}')" class="text-blue-600 hover:text-blue-800 mr-2">แก้ไข</button>
+                    <button onclick="deleteBookingAdmin('${b.__backendId}')" class="text-red-600 hover:text-red-800">ลบ</button>
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+      
+      renderPagination('bookingsPagination', totalPages, bookingsPage, (page) => { bookingsPage = page; renderBookingsTable(); });
+    }
+
+    function filterBookings() {
+      bookingsPage = 1;
+      renderBookingsTable();
+    }
+
+    function populateAdminBookingSelects() {
+      const rooms = getRooms().filter(r => r.status === 'จองได้');
+      const users = getUsers();
+      
+      document.getElementById('adminBookingRoom').innerHTML = rooms.map(r => 
+        `<option value="${r.room_id}">${r.room_id} - ${r.room_name}</option>`
+      ).join('');
+      
+      document.getElementById('adminBookingUser').innerHTML = users.map(u => 
+        `<option value="${u.__backendId}">${u.full_name}</option>`
+      ).join('');
+      
+      document.getElementById('adminBookingStartTime').innerHTML = timeSlots.slice(0, -1).map(t => 
+        `<option value="${t}">${t}</option>`
+      ).join('');
+      
+      document.getElementById('adminBookingEndTime').innerHTML = timeSlots.slice(1).map(t => 
+        `<option value="${t}">${t}</option>`
+      ).join('');
+    }
+
+    function showAddBookingModal() {
+      document.getElementById('adminBookingModalTitle').textContent = 'เพิ่ม  ารจอง';
+      document.getElementById('editBookingBackendId').value = '';
+      populateAdminBookingSelects();
+      document.querySelectorAll('input[name="adminBookingDays"]').forEach(cb => cb.checked = false);
+      document.getElementById('adminBookingTermStart').value = '';
+      document.getElementById('adminBookingTermEnd').value = '';
+      document.getElementById('adminBookingDetails').value = '';
+      document.getElementById('adminBookingModal').classList.remove('hidden');
+    }
+
+    function editBookingAdmin(backendId) {
+      const booking = allData.find(d => d.__backendId === backendId);
+      if (!booking) return;
+      
+      document.getElementById('adminBookingModalTitle').textContent = 'แก้ไขการจอง';
+      document.getElementById('editBookingBackendId').value = backendId;
+      populateAdminBookingSelects();
+      
+      document.getElementById('adminBookingRoom').value = booking.room_id;
+      document.getElementById('adminBookingUser').value = booking.user_id;
+      
+      document.querySelectorAll('input[name="adminBookingDays"]').forEach(cb => {
+        cb.checked = booking.days && booking.days.includes(cb.value);
+      });
+      
+      document.getElementById('adminBookingTermStart').value = booking.term_start;
+      document.getElementById('adminBookingTermEnd').value = booking.term_end;
+      document.getElementById('adminBookingStartTime').value = booking.start_time;
+      document.getElementById('adminBookingEndTime').value = booking.end_time;
+      document.getElementById('adminBookingDetails').value = booking.details || '';
+      
+      document.getElementById('adminBookingModal').classList.remove('hidden');
+    }
+
+    function closeAdminBookingModal() {
+      document.getElementById('adminBookingModal').classList.add('hidden');
+    }
+
+    async function handleAdminBookingSubmit(e) {
+      e.preventDefault();
+      
+      const backendId = document.getElementById('editBookingBackendId').value;
+      const days = Array.from(document.querySelectorAll('input[name="adminBookingDays"]:checked')).map(cb => cb.value);
+      
+      if (days.length === 0) {
+        showError('กรุณาเลือกวันในสัปดาห์อย่างน้อย 1 วัน');
+        return;
+      }
+      
+      const bookingData = {
+        type: 'booking',
+        room_id: document.getElementById('adminBookingRoom').value,
+        user_id: document.getElementById('adminBookingUser').value,
+        days: days.join(','),
+        term_start: document.getElementById('adminBookingTermStart').value,
+        term_end: document.getElementById('adminBookingTermEnd').value,
+        start_time: document.getElementById('adminBookingStartTime').value,
+        end_time: document.getElementById('adminBookingEndTime').value,
+        details: document.getElementById('adminBookingDetails').value,
+        created_at: new Date().toISOString()
+      };
+      
+      const btn = document.getElementById('adminBookingSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'กำลังบั  ทึก...';
+      
+      let result;
+      if (backendId) {
+        const existing = allData.find(d => d.__backendId === backendId);
+        result = await window.dataSdk.update({ ...existing, ...bookingData });
+      } else {
+        result = await window.dataSdk.create(bookingData);
+      }
+      
+      btn.disabled = false;
+      btn.textContent = 'บันทึก';
+      
+      if (result.isOk) {
+        closeAdminBookingModal();
+        showSuccess(backendId ? 'แก้ไ   ข้อมูลการจองสำเร็จ' : 'เพิ่มการจองสำเร็จ');
+      }
+    }
+
+    function deleteBookingAdmin(backendId) {
+      showConfirm('คุณแน่ใจหรือไม  ว่าต้องการยกเลิกการจองห้องเรียนนี้', async () => {
+        const booking = allData.find(d => d.__backendId === backendId);
+        if (!booking) return;
+        
+        const result = await window.dataSdk.delete(booking);
+        if (result.isOk) {
+          showSuccess('ยกเลิกการจองเรียบร้อยแ   ้ว');
+        }
+      });
+    }
+
+    // Rooms management
+    function renderRoomsTable() {
+      const rooms = getRooms();
+      const searchTerm = document.getElementById('roomSearchInput').value.toLowerCase();
+      
+      const filtered = rooms.filter(r => 
+        r.room_id.toLowerCase().includes(searchTerm) || 
+        r.room_name.toLowerCase().includes(searchTerm)
+      );
+      
+      const totalPages = Math.ceil(filtered.length / itemsPerPage);
+      const start = (roomsPage - 1) * itemsPerPage;
+      const paged = filtered.slice(start, start + itemsPerPage);
+      
+      document.getElementById('roomsTable').innerHTML = `
+        <table class="w-full data-table">
+          <thead>
+            <tr>
+              <th class="px-4 py-3 text-left">เลขห้อง</th>
+              <th class="px-4 py-3 text-left">ชื่อห้อง</th>
+              <th class="px-4 py-3 text-left">ชั้น</th>
+              <th class="px-4 py-3 text-left">สถ   นะ</th>
+              <th class="px-4 py-3 text-center">จัดการ</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${paged.map(r => `
+              <tr class="border-b hover:bg-gray-50">
+                <td class="px-4 py-3">${r.room_id}</td>
+                <td class="px-4 py-3">${r.room_name}</td>
+                <td class="px-4 py-3">ชั้น ${r.floor}</td>
+                <td class="px-4 py-3">
+                  <span class="px-2 py-1 rounded text-sm ${r.status === 'จองได้' ? 'bg-green-100 text-green-800' : 'bg-gray-200 text-gray-600'}">
+                    ${r.status}
+                  </span>
+                </td>
+                <td class="px-4 py-3 text-center">
+                  <button onclick="editRoom('${r.__backendId || r.room_id}')" class="text-blue-600 hover:text-blue-800 mr-2">แก้ไข</button>
+                  ${r.__backendId ? `<button onclick="deleteRoom('${r.__backendId}')" class="text-red-600 hover:text-red-800">ลบ</button>` : ''}
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+      
+      renderPagination('roomsPagination', totalPages, roomsPage, (page) => { roomsPage = page; renderRoomsTable(); });
+    }
+
+    function filterRooms() {
+      roomsPage = 1;
+      renderRoomsTable();
+    }
+
+    function showAddRoomModal() {
+      document.getElementById('roomModalTitle').textContent = 'เพิ่มห้องเรียน';
+      document.getElementById('editRoomBackendId').value = '';
+      document.getElementById('roomId').value = '';
+      document.getElementById('roomName').value = '';
+      document.getElementById('roomFloor').value = '1';
+      document.getElementById('roomStatus').value = 'จองได้';
+      document.getElementById('roomModal').classList.remove('hidden');
+    }
+
+    function editRoom(id) {
+      const rooms = getRooms();
+      const room = rooms.find(r => r.__backendId === id || r.room_id === id);
+      if (!room) return;
+      
+      document.getElementById('roomModalTitle').textContent = 'แก้ไขห้องเรียน';
+      document.getElementById('editRoomBackendId').value = room.__backendId || '';
+      document.getElementById('roomId').value = room.room_id;
+      document.getElementById('roomName').value = room.room_name;
+      document.getElementById('roomFloor').value = room.floor;
+      document.getElementById('roomStatus').value = room.status;
+      document.getElementById('roomModal').classList.remove('hidden');
+    }
+
+    function closeRoomModal() {
+      document.getElementById('roomModal').classList.add('hidden');
+    }
+
+    async function handleRoomSubmit(e) {
+      e.preventDefault();
+      
+      const backendId = document.getElementById('editRoomBackendId').value;
+      const roomData = {
+        type: 'room',
+        room_id: document.getElementById('roomId').value,
+        room_name: document.getElementById('roomName').value,
+        floor: parseInt(document.getElementById('roomFloor').value),
+        status: document.getElementById('roomStatus').value
+      };
+      
+      const btn = document.getElementById('roomSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'กำล  งบันทึก...';
+      
+      let result;
+      if (backendId) {
+        const existing = allData.find(d => d.__backendId === backendId);
+        result = await window.dataSdk.update({ ...existing, ...roomData });
+      } else {
+        result = await window.dataSdk.create(roomData);
+      }
+      
+      btn.disabled = false;
+      btn.textContent = 'บันทึก';
+      
+      if (result.isOk) {
+        closeRoomModal();
+        showSuccess(backendId ? 'แก้ไขข้อมูล  ้องเรีย   สำเร็จ' : 'เพิ่มห้องเรียนสำเร็จ');
+      }
+    }
+
+    function deleteRoom(backendId) {
+      showConfirm('คุณแ   ่ใจหรือไม่ว่      ้องการลบ  ้องเรียนนี้', async () => {
+        const room = allData.find(d => d.__backendId === backendId);
+        if (!room) return;
+        
+        const result = await window.dataSdk.delete(room);
+        if (result.isOk) {
+          showSuccess('ลบห้  งเรียนเรียบร้อยแล้ว');
+        }
+      });
+    }
+
+    // Reports
+    function updateReport() {
+      const reportType = document.getElementById('reportType').value;
+      const reportDate = document.getElementById('reportDate').value;
+      const bookings = getBookings();
+      
+      let labels = [];
+      let data = [];
+      
+      if (reportType === 'daily') {
+        // Show hourly breakdown for selected day
+        for (let h = 8; h <= 17; h++) {
+          labels.push(`${h}:00`);
+          const count = bookings.filter(b => {
+            if (!isBookingOnDate(b, reportDate)) return false;
+            const startHour = parseInt(b.start_time.split(':')[0]);
+            const endHour = parseInt(b.end_time.split(':')[0]);
+            return h >= startHour && h < endHour;
+          }).length;
+          data.push(count);
+        }
+      } else if (reportType === 'monthly') {
+        // Show daily breakdown for selected month
+        const date = new Date(reportDate);
+        const daysInMonth = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+        for (let d = 1; d <= daysInMonth; d++) {
+          labels.push(d.toString());
+          const dateStr = `${date.getFullYear()}-${(date.getMonth() + 1).toString().padStart(2, '0')}-${d.toString().padStart(2, '0')}`;
+          const count = bookings.filter(b => isBookingOnDate(b, dateStr)).length;
+          data.push(count);
+        }
+      } else {
+        // Yearly - show monthly breakdown
+        const year = new Date(reportDate).getFullYear();
+        const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+        for (let m = 0; m < 12; m++) {
+          labels.push(months[m]);
+          const count = bookings.filter(b => {
+            const start = new Date(b.term_start);
+            const end = new Date(b.term_end);
+            return start.getFullYear() === year && start.getMonth() <= m && end.getMonth() >= m;
+          }).length;
+          data.push(count);
+        }
+      }
+      
+      const maxValue = Math.max(...data, 1);
+      
+      document.getElementById('reportChart').innerHTML = data.map((value, i) => {
+        const height = (value / maxValue) * 100;
+        return `
+          <div class="flex flex-col items-center flex-1">
+            <div class="w-full max-w-8 primary-blue rounded-t transition-all duration-300" style="height: ${height}%;" title="${labels[i]}: ${value} ราย   าร"></div>
+          </div>
+        `;
+      }).join('');
+      
+      document.getElementById('chartLabels').innerHTML = labels.map(l => 
+        `<span class="text-xs">${l}</span>`
+      ).join('');
+    }
+
+    // Pagination helper
+    function renderPagination(containerId, totalPages, currentPage, onPageChange) {
+      if (totalPages <= 1) {
+        document.getElementById(containerId).innerHTML = '';
+        return;
+      }
+      
+      let html = '<div class="flex gap-2">';
+      
+      // Previous button
+      html += `<button onclick="(${onPageChange.toString()})(${currentPage - 1})" 
+                ${currentPage === 1 ? 'disabled' : ''} 
+                class="pagination-btn px-3 py-1 border rounded ${currentPage === 1 ? 'text-gray-400' : 'hover:bg-gray-100'}">
+                &lt;
+              </button>`;
+      
+      // Page numbers
+      for (let i = 1; i <= totalPages; i++) {
+        if (i === currentPage) {
+          html += `<button class="pagination-btn px-3 py-1 primary-blue text-white rounded">${i}</button>`;
+        } else if (i === 1 || i === totalPages || (i >= currentPage - 2 && i <= currentPage + 2)) {
+          html += `<button onclick="(${onPageChange.toString()})(${i})" class="pagination-btn px-3 py-1 border rounded hover:bg-gray-100">${i}</button>`;
+        } else if (i === currentPage - 3 || i === currentPage + 3) {
+          html += `<span class="px-2">...</span>`;
+        }
+      }
+      
+      // Next button
+      html += `<button onclick="(${onPageChange.toString()})(${currentPage + 1})" 
+                ${currentPage === totalPages ? 'disabled' : ''} 
+                class="pagination-btn px-3 py-1 border rounded ${currentPage === totalPages ? 'text-gray-400' : 'hover:bg-gray-100'}">
+                &gt;
+              </button>`;
+      
+      html += '</div>';
+      document.getElementById(containerId).innerHTML = html;
+    }
+
+    // Modal helpers
+    function showConfirm(message, callback) {
+      document.getElementById('confirmMessage').textContent = message;
+      confirmCallback = callback;
+      document.getElementById('confirmOkBtn').onclick = async () => {
+        closeConfirmModal();
+        if (confirmCallback) await confirmCallback();
+      };
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmModal').classList.add('hidden');
+    }
+
+    function showSuccess(message) {
+      document.getElementById('successMessage').textContent = message;
+      document.getElementById('successModal').classList.remove('hidden');
+    }
+
+    function closeSuccessModal() {
+      document.getElementById('successModal').classList.add('hidden');
+    }
+
+    function showError(message) {
+      document.getElementById('successMessage').textContent = message;
+      document.getElementById('successModal').querySelector('.bg-green-100').classList.remove('bg-green-100');
+      document.getElementById('successModal').querySelector('.text-green-500').classList.remove('text-green-500');
+      document.getElementById('successModal').classList.remove('hidden');
+    }
+
+    // Data SDK handler
+    const dataHandler = {
+      onDataChanged(data) {
+        allData = data;
+        renderRooms();
+        if (document.getElementById('myBookingsPage').classList.contains('hidden') === false) {
+          renderMyBookings();
+        }
+        if (document.getElementById('dashboardPage').classList.contains('hidden') === false) {
+          renderDashboard();
+        }
+        if (document.getElementById('manageUsersPage').classList.contains('hidden') === false) {
+          renderUsersTable();
+        }
+        if (document.getElementById('manageBookingsPage').classList.contains('hidden') === false) {
+          renderBookingsTable();
+        }
+        if (document.getElementById('manageRoomsPage').classList.contains('hidden') === false) {
+          renderRoomsTable();
+        }
+        if (selectedRoom) {
+          showRoomDetail(selectedRoom.room_id);
+        }
+      }
+    };
+
+    // Element SDK config
+    const defaultConfig = {
+      system_title: 'ระบบจองห้องเรียนตึกบริหารธุรกิจและศิลปศาสตร์'
+    };
+
+    // Initialize
+    async function init() {
+      initDateInput();
+      
+      if (window.dataSdk) {
+        await window.dataSdk.init(dataHandler);
+      }
+      
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (config) => {
+            // Update UI based on config
+          },
+          mapToCapabilities: (config) => ({
+            recolorables: [],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (config) => new Map([
+            ['system_title', config.system_title || defaultConfig.system_title]
+          ])
+        });
+      }
+      
+      renderRooms();
+    }
+
+    init();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d03b36814c7d030',t:'MTc3MTQ4MjQ3Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
